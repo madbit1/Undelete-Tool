@@ -1517,8 +1517,14 @@ if __name__ == "__main__":
     if os.name != "nt":
         sys.exit("This tool only runs on Windows.")
     if not ctypes.windll.shell32.IsUserAnAdmin():
+        exe = sys.executable
+        # relaunch through pythonw.exe so no console window opens beside the GUI
+        if os.path.basename(exe).lower() == "python.exe":
+            w = os.path.join(os.path.dirname(exe), "pythonw.exe")
+            if os.path.exists(w):
+                exe = w
         ctypes.windll.shell32.ShellExecuteW(
-            None, "runas", sys.executable, f'"{os.path.abspath(__file__)}"', None, 1)
+            None, "runas", exe, f'"{os.path.abspath(__file__)}"', None, 1)
         sys.exit()
     window = tk.Tk()
     # no console, so show any errors in a box
