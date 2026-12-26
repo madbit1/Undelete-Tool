@@ -22,14 +22,22 @@ the source drive during scans - recovery is written to a different drive you cho
 
 ## Run
 
+Double-click `undelete.bat` (launches via `pythonw` - no console window), or:
+
 ```
 python undelete.pyw
 ```
 
-(or double-click it - `.pyw` opens without a console)
-
 It asks for administrator rights on startup - raw disk access requires them.
 Windows + NTFS only; USB sticks and SD cards formatted FAT/exFAT are not supported.
+
+## Files
+
+- `undelete.pyw` - the whole app
+- `undelete.bat` - double-click launcher (no console window)
+- `test_undelete.py` - unit tests for the disk/parsing logic, run `python -m unittest -v`
+- `requirements.txt` - notes that the app is standard-library only
+- `LICENSE` - MIT
 
 ## Notes
 
